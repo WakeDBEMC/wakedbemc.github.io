@@ -1,0 +1,56 @@
+.scammer-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: 1rem 2rem;
+  background-color: var(--accent-2-color);
+  color: whitesmoke;
+  border-radius: 20px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.scammer-card-content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.scammer-card-images {
+  flex-wrap: nowrap;
+  justify-content: safe flex-end;
+  overflow-x: auto;
+}
+
+.scammer-card-images a {
+  flex-shrink: 0;
+}
+
+.scammer-card-images img {
+  max-height: 288px;
+  object-fit: contain;
+}
+
+#list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem 1rem;
+}
+.skin-viewer {
+  display: block;
+  width: 180px;
+  height: 288px;
+  border: 0;
+  flex-shrink: 0;
+}
+
+.scammer-card {
+  flex-wrap: wrap;
+}
+
+.scammer-card-content {
+  flex: 1 1 15rem;
+}
