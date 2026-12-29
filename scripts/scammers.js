@@ -1,69 +1,94 @@
+const modal = document.createElement("dialog");
+modal.classList.add("modal");
+modal.setAttribute("data-lenis-prevent", "");
+document.body.append(modal);
+
+modal.addEventListener("click", (event) => {
+  if (event.target === modal) modal.close();
+});
+
+function openModal(e) {
+  const box = document.createElement("div");
+  box.classList.add("modal-box");
+
+  const close = document.createElement("button");
+  close.classList.add("modal-close");
+  close.textContent = "✕";
+  close.setAttribute("aria-label", "Close");
+  close.addEventListener("click", () => modal.close());
+
+  const title = document.createElement("h2");
+  title.textContent = e.name;
+
+  const text = document.createElement("p");
+  text.textContent = e.details || e.description || "No details yet.";
+  text.style.whiteSpace = "pre-line";
+
+  box.append(close, title, text);
+
+  for (const src of e.images) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = `Proof for ${e.name}`;
+    box.append(img);
+  }
+
+  modal.replaceChildren(box);
+  modal.showModal();
+}
+
+function createCard(e) {
+  const card = document.createElement("div");
+  card.classList.add("scammer-card");
+
+  const skin = document.createElement("iframe");
+  skin.classList.add("skin-viewer");
+  skin.src = `https://kurojs.github.io/McView3D/embed.html?skin=${encodeURIComponent(e.name)}&width=180&height=288`;
+  skin.width = 180;
+  skin.height = 288;
+  skin.title = `${e.name}'s skin`;
+  skin.loading = "lazy";
+
+  const content = document.createElement("div");
+  content.classList.add("scammer-card-content");
+  const title = document.createElement("h2");
+  title.textContent = e.name;
+  const text = document.createElement("p");
+  text.textContent = e.description;
+  content.append(title, text);
+
+  const gallery = document.createElement("div");
+  gallery.classList.add("scammer-card-images");
+  for (const src of e.images) {
+    const link = document.createElement("a");
+    link.href = src;
+    link.target = "_blank";
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = e.name;
+    link.append(img);
+    gallery.append(link);
+  }
+
+  card.append(skin, content, gallery);
+
+  card.style.cursor = "pointer";
+  card.tabIndex = 0;
+  card.addEventListener("click", (event) => {
+    if (!event.target.closest("a")) openModal(e);
+  });
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.target === card) openModal(e);
+  });
+
+  return card;
+}
+
 fetch("/database/scammers.json", { cache: "no-cache" })
   .then((r) => r.json())
   .then((entries) => {
+    const list = document.getElementById("list");
     for (const e of entries) {
-      const card = document.createElement("div");
-      const card_content = document.createElement("div");
-      const title = document.createElement("h2");
-      const text = document.createElement("p");
-      title.textContent = e.name;
-      text.textContent = e.description;
-      card_content.classList.add("scammer-card-content");
-      card_content.append(title, text);
-      card.append(card_content);
-      const skin = document.createElement("iframe");
-      skin.classList.add("skin-viewer");
-      skin.src = `https://kurojs.github.io/McView3D/embed.html?skin=${encodeURIComponent(e.name)}&width=180&height=288`;
-      skin.width = 180;
-      skin.height = 288;
-      skin.title = `${e.name}'s skin`;
-      skin.loading = "lazy";
-      card.prepend(skin);
-      card.classList.add("scammer-card");
-      const gallery = document.createElement("div");
-      gallery.classList.add("scammer-card-images");
-      for (const src of e.images) {
-        const link = document.createElement("a");
-        link.href = src;
-        link.target = "_blank";
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = e.name;
-        link.append(img);
-        gallery.append(link);
-      }
-      card.append(gallery);
-      document.getElementById("list").append(card);
+      list.append(createCard(e));
     }
   });
-
-const cardsNav = document.getElementById("list");
-let target = 0;
-
-cardsNav.addEventListener(
-  "wheel",
-  (e) => {
-    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-
-    const delta = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
-
-    const max = cardsNav.scrollWidth - cardsNav.clientWidth;
-    const from = gsap.isTweening(cardsNav) ? target : cardsNav.scrollLeft;
-    const atStart = from <= 0 && delta < 0;
-    const atEnd = from >= max - 1 && delta > 0;
-
-    if (max <= 0 || atStart || atEnd) return;
-
-    e.preventDefault();
-    e.stopPropagation();
-
-    target = gsap.utils.clamp(0, max, from + delta);
-    gsap.to(cardsNav, {
-      scrollLeft: target,
-      duration: 0.6,
-      ease: "power3.out",
-      overwrite: true,
-    });
-  },
-  { passive: false },
-);

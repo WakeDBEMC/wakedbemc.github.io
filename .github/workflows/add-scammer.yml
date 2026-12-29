@@ -9,6 +9,9 @@ on:
       description:
         description: "Description"
         required: false
+      details:
+        description: "Full story (shown in popup)"
+        required: false
       images:
         description: "files in assets/db/scamproofs/, ex: a.png, b.png"
 
@@ -29,6 +32,7 @@ jobs:
           IMAGES: ${{ inputs.images }}
           FILE: database/scammers.json
           GH_TOKEN: ${{ github.token }}
+          DETAILS: ${{ inputs.details }}
         run: |
           mkdir -p database
 
@@ -50,18 +54,18 @@ jobs:
             [ -f ".$f" ] || { echo "Missing file: $f"; exit 1; }
           done
 
-          jq --arg n "$NAME" --arg d "$DESC" --argjson i "$imgs" '
+          jq --arg n "$NAME" --arg d "$DESC" --arg x "$DETAILS" --argjson i "$imgs" '
             def same: (.name | ascii_downcase) == ($n | ascii_downcase);
             map(.images |= map(sub("^/?images/"; "/assets/db/scamproofs/")))
             | if any(.[]; same) then
                 map(if same then
                   (if $d != "" then .description = $d else . end)
+                  | (if $x != "" then .details = $x else . end)
                   | (if ($i | length) > 0 then .images = $i else . end)
                 else . end)
               else
-                . + [{name: $n, description: $d, images: $i}]
+                . + [{name: $n, description: $d, details: $x, images: $i}]
               end' "$FILE" > tmp.json
-          mv tmp.json "$FILE"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
