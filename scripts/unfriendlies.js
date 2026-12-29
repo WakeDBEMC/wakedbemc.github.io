@@ -103,7 +103,17 @@ function openModal(e) {
   text.style.whiteSpace = "pre-line";
 
   box.append(close, title, makeTags(e), text);
-
+  for (const [label, value] of [
+    ["Reported by", e.reportedBy],
+    ["Reported in", e.reportedIn],
+  ]) {
+    if (!value) continue; // hide empty fields
+    const line = document.createElement("p");
+    const heading = document.createElement("strong");
+    heading.textContent = `${label}: `;
+    line.append(heading, value);
+    box.append(line);
+  }
   if (e.images.length) box.append(makeCarousel(e));
 
   modal.replaceChildren(box);

@@ -20,6 +20,10 @@ on:
         type: boolean
       hunter:
         type: boolean
+      reported_by:
+        description: "Reported by"
+      reported_in:
+        description: "Reported in, ex: Discord #reports"
   push:
     branches: [main]
 
@@ -47,6 +51,8 @@ jobs:
           SCAMMER: ${{ inputs.scammer }}
           TRAPPER: ${{ inputs.trapper }}
           HUNTER: ${{ inputs.hunter }}
+          BY: ${{ inputs.reported_by }}
+          PLACE: ${{ inputs.reported_in }}
           FILE: database/unfriendlies.json
         run: |
           mkdir -p database
@@ -62,17 +68,19 @@ jobs:
           tags=$(jq -n -c '[env | ("GRIEFER", "SCAMMER", "TRAPPER", "HUNTER") as $k
             | select(.[$k] == "true") | $k | ascii_downcase]')
 
-          jq --arg n "$NAME" --arg d "$DESC" --arg x "$DETAILS" --argjson i "$imgs" --argjson t "$tags" '
+                    jq --arg n "$NAME" --arg d "$DESC" --arg x "$DETAILS" --arg by "$BY" --arg place "$PLACE" --argjson i "$imgs" --argjson t "$tags" '
             def same: (.name | ascii_downcase) == ($n | ascii_downcase);
             if any(.[]; same) then
               map(if same then
                 (if $d != "" then .description = $d else . end)
                 | (if $x != "" then .details = $x else . end)
+                | (if $by != "" then .reportedBy = $by else . end)
+                | (if $place != "" then .reportedIn = $place else . end)
                 | (if ($i | length) > 0 then .images = $i else . end)
                 | (if ($t | length) > 0 then .tags = $t else . end)
               else . end)
             else
-              . + [{name: $n, description: $d, details: $x, images: $i, tags: $t}]
+              . + [{name: $n, description: $d, details: $x, reportedBy: $by, reportedIn: $place, images: $i, tags: $t}]
             end' "$FILE" > tmp.json
           mv tmp.json "$FILE"
 
