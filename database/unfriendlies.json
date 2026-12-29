@@ -7,76 +7,63 @@
       "/assets/db/unfriendlyproofs/malmeteor-1.png",
       "/assets/db/unfriendlyproofs/malmeteor-1.png"
     ],
-    "tags": [
-      "scammer",
-      "trapper"
-    ]
+    "tags": ["scammer", "trapper"]
   },
   {
     "name": "Swightness",
     "description": "Scam town: traps/fake advertisements",
     "details": "",
     "images": [],
-    "tags": [
-      "scammer",
-      "trapper"
-    ]
+    "tags": ["scammer", "trapper"]
   },
   {
     "name": "Vfinestone",
     "description": "Scam town: traps/fake advertisements",
     "details": "",
     "images": [],
-    "tags": [
-      "scammer",
-      "trapper"
-    ]
+    "tags": ["scammer", "trapper"]
   },
   {
     "name": "Intelligenz",
     "description": "",
     "details": "",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
     "images": [
       "/assets/db/unfriendlyproofs/intelligenz-1.png",
       "/assets/db/unfriendlyproofs/intelligenz-2.mp4"
     ],
-    "tags": [
-      "trapper"
-    ]
+    "tags": ["trapper"]
   },
   {
     "name": "Janoario",
     "description": "",
     "details": "",
-    "images": [
-      "/assets/db/unfriendlyproofs/janoairo-1.mp4"
-    ],
-    "tags": [
-      "trapper"
-    ]
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "images": ["/assets/db/unfriendlyproofs/janoairo-1.mp4"],
+    "tags": ["trapper"]
   },
   {
     "name": "Rubin808",
     "description": "",
     "details": "",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
     "images": [
       "/assets/db/unfriendlyproofs/ruben808-1.png",
       "/assets/db/unfriendlyproofs/ruben808-2.png"
     ],
-    "tags": [
-      "trapper"
-    ]
+    "tags": ["trapper"]
   },
   {
     "name": "SMPLover",
     "description": "",
     "details": "",
-    "images": [
-      "/assets/db/unfriendlyproofs/smplover-1.mp4"
-    ],
-    "tags": [
-      "scammer"
-    ]
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "images": ["/assets/db/unfriendlyproofs/smplover-1.mp4"],
+    "tags": ["scammer"]
   },
   {
     "name": "AtillaKagan",
@@ -88,6 +75,6 @@
       "/assets/db/unfriendlyproofs/atillakagan-1.png",
       "/assets/db/unfriendlyproofs/atillakagan-2.png"
     ],
-    "tags": []
+    "tags": ["scammer"]
   }
 ]
