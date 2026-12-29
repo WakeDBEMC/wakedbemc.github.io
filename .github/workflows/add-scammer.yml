@@ -14,38 +14,34 @@ on:
         required: false
       images:
         description: "files in assets/db/scamproofs/, ex: a.png, b.png"
+        required: false
+  push:
+    branches: [main]
 
 permissions:
   contents: write
   pages: write
+  id-token: write
 
 jobs:
   add:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
     steps:
       - uses: actions/checkout@v5
 
       - name: Add or update entry
+        if: github.event_name == 'workflow_dispatch'
         env:
           NAME: ${{ inputs.name }}
           DESC: ${{ inputs.description }}
+          DETAILS: ${{ inputs.details }}
           IMAGES: ${{ inputs.images }}
           FILE: database/scammers.json
-          GH_TOKEN: ${{ github.token }}
-          DETAILS: ${{ inputs.details }}
         run: |
           mkdir -p database
-
-          if [ ! -f "$FILE" ]; then
-            if [ -f database.json ]; then
-              cp database.json "$FILE"
-            elif [ -f database.txt ]; then
-              jq -R -s 'split("\n") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0))
-                | map({name: ., description: "", images: []})' database.txt > "$FILE"
-            else
-              echo '[]' > "$FILE"
-            fi
-          fi
+          [ -s "$FILE" ] || echo '[]' > "$FILE"
 
           imgs=$(printf '%s' "$IMAGES" | jq -R -s -c 'split(",") | map(gsub("^\\s+|\\s+$"; ""))
             | map(select(length > 0) | "/assets/db/scamproofs/" + .)')
@@ -56,16 +52,16 @@ jobs:
 
           jq --arg n "$NAME" --arg d "$DESC" --arg x "$DETAILS" --argjson i "$imgs" '
             def same: (.name | ascii_downcase) == ($n | ascii_downcase);
-            map(.images |= map(sub("^/?images/"; "/assets/db/scamproofs/")))
-            | if any(.[]; same) then
-                map(if same then
-                  (if $d != "" then .description = $d else . end)
-                  | (if $x != "" then .details = $x else . end)
-                  | (if ($i | length) > 0 then .images = $i else . end)
-                else . end)
-              else
-                . + [{name: $n, description: $d, details: $x, images: $i}]
-              end' "$FILE" > tmp.json
+            if any(.[]; same) then
+              map(if same then
+                (if $d != "" then .description = $d else . end)
+                | (if $x != "" then .details = $x else . end)
+                | (if ($i | length) > 0 then .images = $i else . end)
+              else . end)
+            else
+              . + [{name: $n, description: $d, details: $x, images: $i}]
+            end' "$FILE" > tmp.json
+          mv tmp.json "$FILE"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -73,4 +69,9 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Update scammer list"
           git push
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - uses: actions/deploy-pages@v4
