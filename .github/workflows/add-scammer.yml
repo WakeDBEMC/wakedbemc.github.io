@@ -1,4 +1,4 @@
-name: Add scammer
+name: Add unfriendly
 
 on:
   workflow_dispatch:
@@ -8,13 +8,18 @@ on:
         required: true
       description:
         description: "Description"
-        required: false
       details:
         description: "Full story (shown in popup)"
-        required: false
       images:
-        description: "files in assets/db/scamproofs/, ex: a.png, b.png"
-        required: false
+        description: "files in assets/db/unfriendlyproofs/, ex: a.png, b.png"
+      griefer:
+        type: boolean
+      scammer:
+        type: boolean
+      trapper:
+        type: boolean
+      hunter:
+        type: boolean
   push:
     branches: [main]
 
@@ -38,28 +43,36 @@ jobs:
           DESC: ${{ inputs.description }}
           DETAILS: ${{ inputs.details }}
           IMAGES: ${{ inputs.images }}
-          FILE: database/scammers.json
+          GRIEFER: ${{ inputs.griefer }}
+          SCAMMER: ${{ inputs.scammer }}
+          TRAPPER: ${{ inputs.trapper }}
+          HUNTER: ${{ inputs.hunter }}
+          FILE: database/unfriendlies.json
         run: |
           mkdir -p database
           [ -s "$FILE" ] || echo '[]' > "$FILE"
 
           imgs=$(printf '%s' "$IMAGES" | jq -R -s -c 'split(",") | map(gsub("^\\s+|\\s+$"; ""))
-            | map(select(length > 0) | "/assets/db/scamproofs/" + .)')
+            | map(select(length > 0) | "/assets/db/unfriendlyproofs/" + .)')
 
           echo "$imgs" | jq -r '.[]' | while read -r f; do
             [ -f ".$f" ] || { echo "Missing file: $f"; exit 1; }
           done
 
-          jq --arg n "$NAME" --arg d "$DESC" --arg x "$DETAILS" --argjson i "$imgs" '
+          tags=$(jq -n -c '[env | ("GRIEFER", "SCAMMER", "TRAPPER", "HUNTER") as $k
+            | select(.[$k] == "true") | $k | ascii_downcase]')
+
+          jq --arg n "$NAME" --arg d "$DESC" --arg x "$DETAILS" --argjson i "$imgs" --argjson t "$tags" '
             def same: (.name | ascii_downcase) == ($n | ascii_downcase);
             if any(.[]; same) then
               map(if same then
                 (if $d != "" then .description = $d else . end)
                 | (if $x != "" then .details = $x else . end)
                 | (if ($i | length) > 0 then .images = $i else . end)
+                | (if ($t | length) > 0 then .tags = $t else . end)
               else . end)
             else
-              . + [{name: $n, description: $d, details: $x, images: $i}]
+              . + [{name: $n, description: $d, details: $x, images: $i, tags: $t}]
             end' "$FILE" > tmp.json
           mv tmp.json "$FILE"
 
@@ -67,7 +80,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$FILE"
           git diff --cached --quiet && exit 0
-          git commit -m "Update scammer list"
+          git commit -m "Update unfriendlies list"
           git push
 
       - uses: actions/upload-pages-artifact@v3

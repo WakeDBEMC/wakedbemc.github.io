@@ -7,6 +7,18 @@ modal.addEventListener("click", (event) => {
   if (event.target === modal) modal.close();
 });
 
+function makeTags(e) {
+  const row = document.createElement("div");
+  row.classList.add("tags");
+  for (const tag of e.tags || []) {
+    const pill = document.createElement("span");
+    pill.classList.add("tag", `tag-${tag}`);
+    pill.textContent = tag;
+    row.append(pill);
+  }
+  return row;
+}
+
 function openModal(e) {
   const box = document.createElement("div");
   box.classList.add("modal-box");
@@ -24,7 +36,7 @@ function openModal(e) {
   text.textContent = e.details || e.description || "No details yet.";
   text.style.whiteSpace = "pre-line";
 
-  box.append(close, title, text);
+  box.append(close, title, makeTags(e), text);
 
   for (const src of e.images) {
     const img = document.createElement("img");
@@ -39,7 +51,7 @@ function openModal(e) {
 
 function createCard(e) {
   const card = document.createElement("div");
-  card.classList.add("scammer-card");
+  card.classList.add("unfriendly-card");
 
   const skin = document.createElement("iframe");
   skin.classList.add("skin-viewer");
@@ -50,15 +62,15 @@ function createCard(e) {
   skin.loading = "lazy";
 
   const content = document.createElement("div");
-  content.classList.add("scammer-card-content");
+  content.classList.add("unfriendly-card-content");
   const title = document.createElement("h2");
   title.textContent = e.name;
   const text = document.createElement("p");
   text.textContent = e.description;
-  content.append(title, text);
+  content.append(title, makeTags(e), text);
 
   const gallery = document.createElement("div");
-  gallery.classList.add("scammer-card-images");
+  gallery.classList.add("unfriendly-card-images");
   for (const src of e.images) {
     const link = document.createElement("a");
     link.href = src;
@@ -84,7 +96,7 @@ function createCard(e) {
   return card;
 }
 
-fetch("/database/scammers.json", { cache: "no-cache" })
+fetch("/database/unfriendlies.json", { cache: "no-cache" })
   .then((r) => r.json())
   .then((entries) => {
     const list = document.getElementById("list");

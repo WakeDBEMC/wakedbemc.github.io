@@ -1,20 +1,23 @@
 [
   {
     "name": "MalMeteor",
-    "description": "we all know him bruh",
+    "description": "Scam town: traps/fake advertisements",
     "details": "Excerpts from the EMC wiki: \"When asked by the Wiki to provide a formal statement on his operation, MalMeteor did not deny the allegations, stating that he \"owns\" the server, and that he loves seeing players \"cry over losing their loot\". This scale of operation has made him one of the most controversial figures in the server's public chat. He openly boasts about holding the EarthMC world record for the most outlaws. Despite this infamy, some players defend his actions, considering him a good player who is simply utilizing allowed server mechanics to make money, no different from PvP.\"",
-    "images": []
+    "images": ["/assets/db/unfriendlyproofs/malmeteor-1.png"],
+    "tags": ["scammer", "trapper"]
   },
   {
     "name": "Swightness",
-    "description": "",
+    "description": "Scam town: traps/fake advertisements",
     "details": "",
-    "images": []
+    "images": [],
+    "tags": ["scammer", "trapper"]
   },
   {
     "name": "Vfinestone",
-    "description": "",
+    "description": "Scam town: traps/fake advertisements",
     "details": "",
-    "images": []
+    "images": [],
+    "tags": ["scammer", "trapper"]
   }
 ]
