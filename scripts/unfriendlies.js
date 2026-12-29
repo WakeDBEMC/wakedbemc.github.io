@@ -7,6 +7,10 @@ modal.addEventListener("click", (event) => {
   if (event.target === modal) modal.close();
 });
 
+modal.addEventListener("close", () => {
+  modal.querySelectorAll("video").forEach((v) => v.pause());
+});
+
 function makeTags(e) {
   const row = document.createElement("div");
   row.classList.add("tags");
@@ -17,6 +21,68 @@ function makeTags(e) {
     row.append(pill);
   }
   return row;
+}
+
+function makeCarousel(e) {
+  const carousel = document.createElement("div");
+  carousel.classList.add("carousel");
+
+  const track = document.createElement("div");
+  track.classList.add("carousel-track");
+
+  for (const src of e.images) {
+    const isVideo = /\.(mp4|webm|mov)$/i.test(src);
+    const slide = document.createElement(isVideo ? "div" : "a");
+    slide.classList.add("carousel-slide");
+
+    const media = document.createElement(isVideo ? "video" : "img");
+    media.src = src;
+
+    if (isVideo) {
+      media.controls = true;
+      media.playsInline = true;
+      media.preload = "metadata";
+    } else {
+      media.alt = `Proof for ${e.name}`;
+      slide.href = src;
+      slide.target = "_blank";
+    }
+
+    slide.append(media);
+    track.append(slide);
+  }
+  carousel.append(track);
+
+  const watcher = new IntersectionObserver(
+    (items) => {
+      for (const item of items) {
+        if (!item.isIntersecting) item.target.pause();
+      }
+    },
+    { threshold: 0.5 },
+  );
+  track.querySelectorAll("video").forEach((v) => watcher.observe(v));
+
+  if (e.images.length > 1) {
+    for (const [dir, symbol, label] of [
+      [-1, "‹", "Previous"],
+      [1, "›", "Next"],
+    ]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.classList.add("carousel-button", dir < 0 ? "prev" : "next");
+      button.textContent = symbol;
+      button.setAttribute("aria-label", label);
+      button.addEventListener("click", () => {
+        const current = Math.round(track.scrollLeft / track.clientWidth);
+        const next = (current + dir + e.images.length) % e.images.length;
+        track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+      });
+      carousel.append(button);
+    }
+  }
+
+  return carousel;
 }
 
 function openModal(e) {
@@ -38,12 +104,7 @@ function openModal(e) {
 
   box.append(close, title, makeTags(e), text);
 
-  for (const src of e.images) {
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = `Proof for ${e.name}`;
-    box.append(img);
-  }
+  if (e.images.length) box.append(makeCarousel(e));
 
   modal.replaceChildren(box);
   modal.showModal();
@@ -69,25 +130,13 @@ function createCard(e) {
   text.textContent = e.description;
   content.append(title, makeTags(e), text);
 
-  const gallery = document.createElement("div");
-  gallery.classList.add("unfriendly-card-images");
-  for (const src of e.images) {
-    const link = document.createElement("a");
-    link.href = src;
-    link.target = "_blank";
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = e.name;
-    link.append(img);
-    gallery.append(link);
-  }
-
-  card.append(skin, content, gallery);
+  card.append(skin, content);
+  if (e.images.length) card.append(makeCarousel(e));
 
   card.style.cursor = "pointer";
   card.tabIndex = 0;
   card.addEventListener("click", (event) => {
-    if (!event.target.closest("a")) openModal(e);
+    if (!event.target.closest("a, button, video")) openModal(e);
   });
   card.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && event.target === card) openModal(e);
