@@ -1,5 +1,7 @@
 name: Add unfriendly
 description: Add or update someone on WakeDB
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
 body:
   - type: input
     attributes:

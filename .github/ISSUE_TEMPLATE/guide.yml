@@ -1,0 +1,19 @@
+name: Add Guide
+description: Add or update a guide on WakeDB
+title: "[Guide]: "
+labels: ["documentation"]
+body:
+  - type: input
+    attributes:
+      label: In-game Name (Ex: Hitrocol)
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Guide (markdown supported)
+    validations:
+      required: true
+  - type: upload
+    attributes:
+      label: Supporting Images
+      description: "Label with numbers to inform the order of the images. (Label on image itself)"
