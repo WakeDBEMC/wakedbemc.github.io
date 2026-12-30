@@ -26,54 +26,74 @@ jobs:
         env:
           BODY: ${{ github.event.issue.body }}
           FILE: database/unfriendlies.json
+          DIR: assets/db/unfriendlyproofs
         run: |
+          mkdir -p "$DIR"
           [ -s "$FILE" ] || echo '[]' > "$FILE"
 
           new=$(jq -n -c '
             (env.BODY | gsub("\r"; "") | split("\n### Details\n\n")) as $parts
             | def blank: if . == "_No response_" then "" else . end;
               def field($h): ([$parts[0] | capture("(^|\n)### " + $h + "\n\n(?<v>[^\n]*)") | .v][0] // "") | blank;
-              def list: split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0));
             {
               name: (field("Name") | gsub("^\\s+|\\s+$"; "")),
               description: field("Card summary"),
               details: ($parts[1:] | join("\n### Details\n\n") | sub("\\s+$"; "") | blank),
               reportedBy: field("Reported by"),
               reportedIn: field("Reported in"),
-              images: (field("Proof files") | list | map("/assets/db/unfriendlyproofs/" + .)),
-              tags: (field("Tags") | list)
+              tags: (field("Tags") | split(", ") | map(select(length > 0)))
             }')
 
-          [ -n "$(echo "$new" | jq -r .name)" ] || { echo "No name found"; exit 1; }
+          slug=$(echo "$new" | jq -r '.name | ascii_downcase | gsub("[^a-z0-9_-]"; "")')
+          [ -n "$slug" ] || { echo "No name found"; exit 1; }
 
-          echo "$new" | jq -r '.images[]' | while read -r f; do
-            [ -f ".$f" ] || { echo "Missing file: $f"; exit 1; }
+          proof=$(echo "$BODY" | tr -d '\r' | awk '/^### Details$/{exit} f{print} /^### Proof files$/{f=1}')
+          files=()
+          n=1
+
+          # download anything dragged into the box
+          for url in $(echo "$proof" | grep -oE 'https://github\.com/user-attachments/[^] )"<>]+' || true); do
+            curl -fsSL "$url" -o /tmp/proof
+            case $(file -b --mime-type /tmp/proof) in
+              image/png) ext=png ;;
+              image/jpeg) ext=jpg ;;
+              image/gif) ext=gif ;;
+              image/webp) ext=webp ;;
+              video/mp4) ext=mp4 ;;
+              video/quicktime) ext=mov ;;
+              video/webm) ext=webm ;;
+              *) echo "Unsupported file: $url"; exit 1 ;;
+            esac
+            while ls "$DIR/$slug-$n".* >/dev/null 2>&1; do n=$((n+1)); done
+            mv /tmp/proof "$DIR/$slug-$n.$ext"
+            files+=("$slug-$n.$ext")
           done
 
-          jq --argjson new "$new" '
+          # typed filenames of already uploaded files still work
+          while read -r f; do
+            [ -z "$f" ] && continue
+            [ -f "$DIR/$f" ] || { echo "Missing file: $f"; exit 1; }
+            files+=("$f")
+          done < <(echo "$proof" | grep -vE 'https://|<img|_No response_' | tr ',' '\n')
+
+          imgs=$(printf '%s\n' "${files[@]}" | jq -R -s -c --arg dir "/$DIR/" 'split("\n") | map(select(length > 0) | $dir + .)')
+
+          jq --argjson new "$new" --argjson imgs "$imgs" '
             def same: (.name | ascii_downcase) == ($new.name | ascii_downcase);
             if any(.[]; same) then
-              map(if same then . + ($new | del(.name) | with_entries(select(.value != "" and .value != []))) else . end)
+              map(if same then
+                ((.images + $imgs) | unique) as $all
+                | . + ($new | del(.name) | with_entries(select(.value != "" and .value != [])))
+                | .images = $all
+              else . end)
             else
-              . + [$new]
+              . + [$new + {images: $imgs}]
             end' "$FILE" > tmp.json
           mv tmp.json "$FILE"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$FILE"
+          git add "$FILE" "$DIR"
           git diff --cached --quiet && exit 0
           git commit -m "Update unfriendlies list"
           git push
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
-      - uses: actions/deploy-pages@v4
-
-      - name: Close the issue
-        if: github.event_name == 'issues'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh issue close ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY"

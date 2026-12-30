@@ -20,10 +20,12 @@ body:
       label: Tags
       multiple: true
       options: [griefer, scammer, trapper, hunter]
-  - type: input
+    validations:
+      required: true
+  - type: upload
     attributes:
       label: Proof files
-      description: "Files in assets/db/unfriendlyproofs/, ex: a.png, b.mp4"
+      description: "Tap to add screenshots or videos"
   - type: textarea
     attributes:
       label: Details
