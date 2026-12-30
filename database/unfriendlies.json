@@ -278,5 +278,20 @@
       "scammer"
     ],
     "images": []
+  },
+  {
+    "name": "RealTomatoo",
+    "description": "Formally BsidesThat",
+    "details": "",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "trapper"
+    ],
+    "images": [
+      "/assets/db/unfriendlyproofs/realtomatoo-1.png",
+      "/assets/db/unfriendlyproofs/realtomatoo-2.png",
+      "/assets/db/unfriendlyproofs/realtomatoo-3.mp4"
+    ]
   }
 ]
