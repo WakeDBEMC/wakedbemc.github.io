@@ -51,7 +51,7 @@ jobs:
           files=()
           n=1
 
-          # download anything dragged into the box
+          # download uploaded files
           for url in $(echo "$proof" | grep -oE 'https://github\.com/user-attachments/[^] )"<>]+' || true); do
             curl -fsSL "$url" -o /tmp/proof
             case $(file -b --mime-type /tmp/proof) in
@@ -69,7 +69,7 @@ jobs:
             files+=("$slug-$n.$ext")
           done
 
-          # typed filenames of already uploaded files still work
+          # typed filenames of files already in the folder
           while read -r f; do
             [ -z "$f" ] && continue
             [ -f "$DIR/$f" ] || { echo "Missing file: $f"; exit 1; }
@@ -97,3 +97,20 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Update unfriendlies list"
           git push
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - uses: actions/deploy-pages@v4
+
+      - name: Close the issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          name=$(echo "$BODY" | tr -d '\r' | awk '/^### Name$/{getline; getline; print; exit}')
+          gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --title "[Report] $name"
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
