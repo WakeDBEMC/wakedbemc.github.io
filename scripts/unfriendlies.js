@@ -107,7 +107,7 @@ function openModal(e) {
     ["Reported by", e.reportedBy],
     ["Reported in", e.reportedIn],
   ]) {
-    if (!value) continue; // hide empty fields
+    if (!value) continue;
     const line = document.createElement("p");
     const heading = document.createElement("strong");
     heading.textContent = `${label}: `;
@@ -123,6 +123,17 @@ function openModal(e) {
 function createCard(e) {
   const card = document.createElement("div");
   card.classList.add("unfriendly-card");
+  card.dataset.search = [
+    e.name,
+    e.description,
+    e.details,
+    e.reportedBy,
+    e.reportedIn,
+    ...(e.tags || []),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
 
   const skin = document.createElement("iframe");
   skin.classList.add("skin-viewer");
@@ -163,3 +174,15 @@ fetch("/database/unfriendlies.json", { cache: "no-cache" })
       list.append(createCard(e));
     }
   });
+
+const searchInput = document.getElementById("searchInput");
+
+function filterCards() {
+  const query = searchInput.value.toLowerCase().trim();
+
+  document.querySelectorAll(".unfriendly-card").forEach((card) => {
+    card.classList.toggle("hidden", !card.dataset.search.includes(query));
+  });
+}
+
+searchInput.addEventListener("input", filterCards);

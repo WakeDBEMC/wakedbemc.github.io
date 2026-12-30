@@ -9,8 +9,8 @@
 }
 
 .card {
-  flex: 0 0 30rem;
-  height: 20rem;
+  min-width: 50vw;
+  min-height: 20vw;
   background-color: var(--accent-2-color);
   color: white;
   padding: 1rem;
@@ -23,9 +23,9 @@
 }
 
 .card-content h2 {
-  font-size: calc(16px + 1em);
+  font-size: calc(16px + 1vw);
 }
 
 .card:hover {
-    transform: scale(1.02);
+  transform: scale(1.02);
 }
