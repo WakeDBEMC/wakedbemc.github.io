@@ -138,5 +138,16 @@
       "/assets/db/unfriendlyproofs/unknown40-1.png",
       "/assets/db/unfriendlyproofs/unknown40-2.png"
     ]
+  },
+  {
+    "name": "FeliksTV",
+    "description": "Pit trap",
+    "details": "Lured a player and tried to kill them in a pit trap.",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "trapper"
+    ],
+    "images": []
   }
 ]
