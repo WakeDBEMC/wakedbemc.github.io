@@ -3,22 +3,33 @@
     "name": "MalMeteor",
     "description": "Scam town: traps/fake advertisements",
     "details": "## Scam town\n\n**Methods:** traps and fake advertisements\n\n### From the EMC wiki\n\n> When asked by the Wiki to provide a formal statement on his operation, MalMeteor **did not deny the allegations**, stating that he \"owns\" the server, and that he loves seeing players \"cry over losing their loot\".\n>\n> This scale of operation has made him one of the most controversial figures in the server's public chat. He openly boasts about holding the **EarthMC world record for the most outlaws**.\n>\n> Despite this infamy, some players defend his actions, considering him a good player who is simply utilizing allowed server mechanics to make money, no different from PvP.",
-    "images": ["/assets/db/unfriendlyproofs/malmeteor-1.png"],
-    "tags": ["scammer", "trapper"]
+    "images": [
+      "/assets/db/unfriendlyproofs/malmeteor-1.png"
+    ],
+    "tags": [
+      "scammer",
+      "trapper"
+    ]
   },
   {
     "name": "Swightness",
     "description": "Scam town: traps/fake advertisements",
     "details": "",
     "images": [],
-    "tags": ["scammer", "trapper"]
+    "tags": [
+      "scammer",
+      "trapper"
+    ]
   },
   {
     "name": "Vfinestone",
     "description": "Scam town: traps/fake advertisements",
     "details": "",
     "images": [],
-    "tags": ["scammer", "trapper"]
+    "tags": [
+      "scammer",
+      "trapper"
+    ]
   },
   {
     "name": "Intelligenz",
@@ -30,7 +41,9 @@
       "/assets/db/unfriendlyproofs/intelligenz-1.png",
       "/assets/db/unfriendlyproofs/intelligenz-2.mp4"
     ],
-    "tags": ["trapper"]
+    "tags": [
+      "trapper"
+    ]
   },
   {
     "name": "Janoario",
@@ -38,8 +51,12 @@
     "details": "",
     "reportedBy": "ClaraCat",
     "reportedIn": "S.A.F.E",
-    "images": ["/assets/db/unfriendlyproofs/janoairo-1.mp4"],
-    "tags": ["trapper"]
+    "images": [
+      "/assets/db/unfriendlyproofs/janoairo-1.mp4"
+    ],
+    "tags": [
+      "trapper"
+    ]
   },
   {
     "name": "Rubin808",
@@ -51,7 +68,9 @@
       "/assets/db/unfriendlyproofs/ruben808-1.png",
       "/assets/db/unfriendlyproofs/ruben808-2.png"
     ],
-    "tags": ["trapper"]
+    "tags": [
+      "trapper"
+    ]
   },
   {
     "name": "SMPLover",
@@ -59,8 +78,12 @@
     "details": "Advertised advent snowballs (the special lore item granted to players who logged in on the 25th), but sells regular/normal snowballs '[Trade] SMPLover: SELLING advent snowballs at /t spawn Brownsburg - only 10g each! Buy before it sells out!'",
     "reportedBy": "ClaraCat",
     "reportedIn": "S.A.F.E",
-    "images": ["/assets/db/unfriendlyproofs/smplover-1.mp4"],
-    "tags": ["scammer"]
+    "images": [
+      "/assets/db/unfriendlyproofs/smplover-1.mp4"
+    ],
+    "tags": [
+      "scammer"
+    ]
   },
   {
     "name": "AtillaKagan",
@@ -72,7 +95,9 @@
       "/assets/db/unfriendlyproofs/atillakagan-1.png",
       "/assets/db/unfriendlyproofs/atillakagan-2.png"
     ],
-    "tags": ["scammer"]
+    "tags": [
+      "scammer"
+    ]
   },
   {
     "name": "UshyYushy",
@@ -80,7 +105,24 @@
     "details": "",
     "reportedBy": "ClaraCat",
     "reportedIn": "S.A.F.E",
-    "images": ["/assets/db/unfriendlyproofs/ushyyushy-1.png"],
-    "tags": ["trapper"]
+    "images": [
+      "/assets/db/unfriendlyproofs/ushyyushy-1.png"
+    ],
+    "tags": [
+      "trapper"
+    ]
+  },
+  {
+    "name": "dex247",
+    "description": "Headshop Scam",
+    "details": "This evidence displays dex247 in possession of a headshop scam. Players buy a piece of paper, and the machine intentionally does not dispense the promised item.",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "scammer"
+    ],
+    "images": [
+      "/assets/db/unfriendlyproofs/dex247-1.mp4"
+    ]
   }
 ]
