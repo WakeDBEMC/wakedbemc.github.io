@@ -267,5 +267,16 @@
     "images": [
       "/assets/db/unfriendlyproofs/p1ke__-1.png"
     ]
+  },
+  {
+    "name": "hielluosymp",
+    "description": "Buy shop scam (proof in details)",
+    "details": "Proof: https://www.youtube.com/watch?v=6BAfxPHQNno",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "scammer"
+    ],
+    "images": []
   }
 ]
