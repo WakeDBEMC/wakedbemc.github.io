@@ -165,5 +165,18 @@
       "/assets/db/unfriendlyproofs/bob92876-3.png",
       "/assets/db/unfriendlyproofs/bob92876-4.png"
     ]
+  },
+  {
+    "name": "hungrybalong6",
+    "description": "",
+    "details": "",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "trapper"
+    ],
+    "images": [
+      "/assets/db/unfriendlyproofs/hungrybalong6-1.png"
+    ]
   }
 ]
