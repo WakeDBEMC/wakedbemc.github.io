@@ -293,5 +293,19 @@
       "/assets/db/unfriendlyproofs/realtomatoo-2.png",
       "/assets/db/unfriendlyproofs/realtomatoo-3.mp4"
     ]
+  },
+  {
+    "name": "EliteZPvP",
+    "description": "Formally Taha_abuObaida, Head shop scam",
+    "details": "This evidence shows EliteZPvp (previously Taha_abuObaida) in possession of a headshop scam. Players buy a piece of paper, and the machine intentionally does not dispense the promised item.",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "scammer"
+    ],
+    "images": [
+      "/assets/db/unfriendlyproofs/elitezpvp-1.png",
+      "/assets/db/unfriendlyproofs/elitezpvp-2.mp4"
+    ]
   }
 ]
