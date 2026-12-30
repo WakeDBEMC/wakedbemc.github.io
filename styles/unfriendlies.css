@@ -181,3 +181,11 @@
   border-radius: 999px;
   font-size: 1rem;
 }
+
+.markdown img {
+  max-width: 100%;
+}
+
+.markdown a {
+  color: #66b3ff;
+}

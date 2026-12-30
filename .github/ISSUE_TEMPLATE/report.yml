@@ -1,0 +1,29 @@
+name: Add unfriendly
+description: Add or update someone on WakeDB
+body:
+  - type: input
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Card summary
+  - type: input
+    attributes:
+      label: Reported by
+  - type: input
+    attributes:
+      label: Reported in
+  - type: dropdown
+    attributes:
+      label: Tags
+      multiple: true
+      options: [griefer, scammer, trapper, hunter]
+  - type: input
+    attributes:
+      label: Proof files
+      description: "Files in assets/db/unfriendlyproofs/, ex: a.png, b.mp4"
+  - type: textarea
+    attributes:
+      label: Details

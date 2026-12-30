@@ -1,39 +1,20 @@
 name: Add unfriendly
 
 on:
-  workflow_dispatch:
-    inputs:
-      name:
-        description: "Name"
-        required: true
-      description:
-        description: "Description"
-      details:
-        description: "Full story (shown in popup)"
-      images:
-        description: "files in assets/db/unfriendlyproofs/, ex: a.png, b.png"
-      griefer:
-        type: boolean
-      scammer:
-        type: boolean
-      trapper:
-        type: boolean
-      hunter:
-        type: boolean
-      reported_by:
-        description: "Reported by"
-      reported_in:
-        description: "Reported in, ex: Discord #reports"
+  issues:
+    types: [labeled]
   push:
     branches: [main]
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
 jobs:
   add:
+    if: github.event_name == 'push' || github.event.label.name == 'approved'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -41,46 +22,40 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Add or update entry
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'issues'
         env:
-          NAME: ${{ inputs.name }}
-          DESC: ${{ inputs.description }}
-          DETAILS: ${{ inputs.details }}
-          IMAGES: ${{ inputs.images }}
-          GRIEFER: ${{ inputs.griefer }}
-          SCAMMER: ${{ inputs.scammer }}
-          TRAPPER: ${{ inputs.trapper }}
-          HUNTER: ${{ inputs.hunter }}
-          BY: ${{ inputs.reported_by }}
-          PLACE: ${{ inputs.reported_in }}
+          BODY: ${{ github.event.issue.body }}
           FILE: database/unfriendlies.json
         run: |
-          mkdir -p database
           [ -s "$FILE" ] || echo '[]' > "$FILE"
 
-          imgs=$(printf '%s' "$IMAGES" | jq -R -s -c 'split(",") | map(gsub("^\\s+|\\s+$"; ""))
-            | map(select(length > 0) | "/assets/db/unfriendlyproofs/" + .)')
+          new=$(jq -n -c '
+            (env.BODY | gsub("\r"; "") | split("\n### Details\n\n")) as $parts
+            | def blank: if . == "_No response_" then "" else . end;
+              def field($h): ([$parts[0] | capture("(^|\n)### " + $h + "\n\n(?<v>[^\n]*)") | .v][0] // "") | blank;
+              def list: split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0));
+            {
+              name: (field("Name") | gsub("^\\s+|\\s+$"; "")),
+              description: field("Card summary"),
+              details: ($parts[1:] | join("\n### Details\n\n") | sub("\\s+$"; "") | blank),
+              reportedBy: field("Reported by"),
+              reportedIn: field("Reported in"),
+              images: (field("Proof files") | list | map("/assets/db/unfriendlyproofs/" + .)),
+              tags: (field("Tags") | list)
+            }')
 
-          echo "$imgs" | jq -r '.[]' | while read -r f; do
+          [ -n "$(echo "$new" | jq -r .name)" ] || { echo "No name found"; exit 1; }
+
+          echo "$new" | jq -r '.images[]' | while read -r f; do
             [ -f ".$f" ] || { echo "Missing file: $f"; exit 1; }
           done
 
-          tags=$(jq -n -c '[env | ("GRIEFER", "SCAMMER", "TRAPPER", "HUNTER") as $k
-            | select(.[$k] == "true") | $k | ascii_downcase]')
-
-                    jq --arg n "$NAME" --arg d "$DESC" --arg x "$DETAILS" --arg by "$BY" --arg place "$PLACE" --argjson i "$imgs" --argjson t "$tags" '
-            def same: (.name | ascii_downcase) == ($n | ascii_downcase);
+          jq --argjson new "$new" '
+            def same: (.name | ascii_downcase) == ($new.name | ascii_downcase);
             if any(.[]; same) then
-              map(if same then
-                (if $d != "" then .description = $d else . end)
-                | (if $x != "" then .details = $x else . end)
-                | (if $by != "" then .reportedBy = $by else . end)
-                | (if $place != "" then .reportedIn = $place else . end)
-                | (if ($i | length) > 0 then .images = $i else . end)
-                | (if ($t | length) > 0 then .tags = $t else . end)
-              else . end)
+              map(if same then . + ($new | del(.name) | with_entries(select(.value != "" and .value != []))) else . end)
             else
-              . + [{name: $n, description: $d, details: $x, reportedBy: $by, reportedIn: $place, images: $i, tags: $t}]
+              . + [$new]
             end' "$FILE" > tmp.json
           mv tmp.json "$FILE"
 
@@ -96,3 +71,9 @@ jobs:
           path: .
 
       - uses: actions/deploy-pages@v4
+
+      - name: Close the issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close ${{ github.event.issue.number }} --repo "$GITHUB_REPOSITORY"

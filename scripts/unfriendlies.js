@@ -98,9 +98,13 @@ function openModal(e) {
   const title = document.createElement("h2");
   title.textContent = e.name;
 
-  const text = document.createElement("p");
-  text.textContent = e.details || e.description || "No details yet.";
-  text.style.whiteSpace = "pre-line";
+  const text = document.createElement("div");
+  text.classList.add("markdown");
+  text.innerHTML = DOMPurify.sanitize(
+    marked.parse(e.details || e.description || "No details yet.", {
+      breaks: true,
+    }),
+  );
 
   box.append(close, title, makeTags(e), text);
   for (const [label, value] of [
