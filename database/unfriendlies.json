@@ -124,5 +124,19 @@
     "images": [
       "/assets/db/unfriendlyproofs/dex247-1.mp4"
     ]
+  },
+  {
+    "name": "Unknown40",
+    "description": "Literally admitted it",
+    "details": "",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "scammer"
+    ],
+    "images": [
+      "/assets/db/unfriendlyproofs/unknown40-1.png",
+      "/assets/db/unfriendlyproofs/unknown40-2.png"
+    ]
   }
 ]
