@@ -192,5 +192,22 @@
       "/assets/db/unfriendlyproofs/thepaleoguy-1.png",
       "/assets/db/unfriendlyproofs/thepaleoguy-2.mp4"
     ]
+  },
+  {
+    "name": "AbcdIsSmart",
+    "description": "",
+    "details": "",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "trapper"
+    ],
+    "images": [
+      "/assets/db/unfriendlyproofs/abcdissmart-1.png",
+      "/assets/db/unfriendlyproofs/abcdissmart-2.png",
+      "/assets/db/unfriendlyproofs/abcdissmart-3.png",
+      "/assets/db/unfriendlyproofs/abcdissmart-4.png",
+      "/assets/db/unfriendlyproofs/abcdissmart-5.png"
+    ]
   }
 ]
