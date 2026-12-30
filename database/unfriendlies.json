@@ -224,5 +224,19 @@
       "/assets/db/unfriendlyproofs/sobrem4res-1.png",
       "/assets/db/unfriendlyproofs/sobrem4res-2.png"
     ]
+  },
+  {
+    "name": "redshroomy",
+    "description": "",
+    "details": "",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "scammer",
+      "trapper"
+    ],
+    "images": [
+      "/assets/db/unfriendlyproofs/redshroomy-1.png"
+    ]
   }
 ]
