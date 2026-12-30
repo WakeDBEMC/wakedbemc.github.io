@@ -209,5 +209,20 @@
       "/assets/db/unfriendlyproofs/abcdissmart-4.png",
       "/assets/db/unfriendlyproofs/abcdissmart-5.png"
     ]
+  },
+  {
+    "name": "sobrem4res",
+    "description": "",
+    "details": "",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "scammer",
+      "trapper"
+    ],
+    "images": [
+      "/assets/db/unfriendlyproofs/sobrem4res-1.png",
+      "/assets/db/unfriendlyproofs/sobrem4res-2.png"
+    ]
   }
 ]
