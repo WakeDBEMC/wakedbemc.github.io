@@ -178,5 +178,19 @@
     "images": [
       "/assets/db/unfriendlyproofs/hungrybalong6-1.png"
     ]
+  },
+  {
+    "name": "ThePaleoGuy",
+    "description": "",
+    "details": "",
+    "reportedBy": "ClaraCat",
+    "reportedIn": "S.A.F.E",
+    "tags": [
+      "trapper"
+    ],
+    "images": [
+      "/assets/db/unfriendlyproofs/thepaleoguy-1.png",
+      "/assets/db/unfriendlyproofs/thepaleoguy-2.mp4"
+    ]
   }
 ]
